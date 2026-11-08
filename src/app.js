@@ -23,9 +23,11 @@ app.use(cookieParser());
 //router
 import UserRouter from './routes/user.routes.js';
 import VideoRoutes from './routes/video.routes.js';
-import subscriptionRoutes from "/routes/subscription.routes.js"
+import SubscriptionRoutes from "/routes/subscription.routes.js"
+import PlaylistRoutes from './routes/playlist.routes.js';
 
 app.use('/api/v1/users', UserRouter);
 app.use('/api/v1/videos', VideoRoutes);
-app.use('/api/v1/subscription',subscriptionRoutes)
+app.use('/api/v1/subscription',SubscriptionRoutes)
+app.use('/api/v1/playlist',  PlaylistRoutes);
 export { app };
