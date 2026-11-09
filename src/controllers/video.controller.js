@@ -229,5 +229,38 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
 })
 
 
+const incrementVideoView= asyncHandler(async (req, res) => {
 
-export {getAllVideos,publishAVideo,getVideoById,updateVideo,deleteVideo,togglePublishStatus}
+     const { videoId } = req.params
+
+     const video=await Video.findById(videoId);
+
+     if(!video)
+     {
+        throw new ApiError(404, "Video not found");
+     }
+       
+    const incView = await Video.findByIdAndUpdate(videoId,
+      {
+         $inc:{views:1}
+      },
+      {
+         new:true
+      }
+     )
+
+     if(!incView)
+     {
+         throw new ApiError(404, "Video not found");
+     }
+
+
+     return res.status(200).
+   json(
+       new ApiResponse(200,incView,"togglePublishStatus successfuly")
+   )
+
+})
+
+
+export {getAllVideos,publishAVideo,getVideoById,updateVideo,deleteVideo,togglePublishStatus,incrementVideoView}

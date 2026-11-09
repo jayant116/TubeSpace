@@ -10,7 +10,7 @@ const subscriptionSchema= new Schema({
     },
     channel:{
         type:Schema.Types.ObjectId,
-        ref:"Video"
+        ref:"User"
     }
      
     
@@ -25,3 +25,5 @@ const subscriptionSchema= new Schema({
 
 
 export const Subscription= mongoose.model("Subscription",subscriptionSchema)
+
+
