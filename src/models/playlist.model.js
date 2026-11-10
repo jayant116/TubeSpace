@@ -3,24 +3,24 @@ const playlistSchema = new mongoose.Schema({
 
        
         name:{
-            type:string,
+            type:String,
             required:true
         },
 
         description:{
-            type:string,
+            type:String,
             required:true
         },
 
         videos:[
             {
-                type:Schema.Types.ObjectId,
+                type:mongoose.Schema.Types.ObjectId,
                 ref:"Video"
             }
         ],
 
         owner:{
-             type: Schema.Types.ObjectId,
+             type:mongoose.Schema.Types.ObjectId,
              ref: "User"
         }
         

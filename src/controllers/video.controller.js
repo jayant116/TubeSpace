@@ -91,15 +91,15 @@ const publishAVideo = asyncHandler(async (req, res) => {
 
 const getVideoById = asyncHandler(async (req, res) => {
       
-         const  {videoID} =  req.params;
+         const  {videoId} =  req.params;
 
-          if(!videoID)
+          if(!videoId)
           {
             throw new ApiError(400,"video request not found");
           }
 
          
-       const video = await Video.findById(videoID);
+       const video = await Video.findById(videoId);
 
          if(!video)
          {

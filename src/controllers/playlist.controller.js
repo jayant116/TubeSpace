@@ -1,8 +1,8 @@
-import Playlist from "../models/playlistSchema.js"
-import Video from "../models/video.model.js"
+import {Playlist} from "../models/playlist.model.js"
+import {Video} from "../models/video.model.js"
+import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/ApiError.js";
-
-
+import { ApiResponse } from "../utils/ApiResponse.js";
 
 const createPlaylist = asyncHandler(async (req, res) => {
     const {name, description} = req.body
@@ -77,7 +77,7 @@ const getPlaylistById = asyncHandler(async (req, res) => {
 
 })
 
-const addVideoToPlaylist = asyncHandler(async (req, res) => {
+const addVideoToPlaylists = asyncHandler(async (req, res) => {
 
     const {playlistId, videoId} = req.params
      
@@ -248,4 +248,4 @@ const updatePlaylist = asyncHandler(async (req, res) => {
 
 
 
-export {createPlaylist,getPlaylistById,getUserPlaylists,addVideoToPlaylist,removeVideoFromPlaylist,deletePlaylist,updatePlaylist}
+export {createPlaylist,getPlaylistById,getUserPlaylists,addVideoToPlaylists,removeVideoFromPlaylist,deletePlaylist,updatePlaylist}
