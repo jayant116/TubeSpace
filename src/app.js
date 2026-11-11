@@ -25,9 +25,11 @@ import UserRouter from './routes/user.routes.js';
 import VideoRoutes from './routes/video.routes.js';
 import SubscriptionRoutes from "./routes/subscription.routes.js"
 import PlaylistRoutes from './routes/playlist.routes.js';
+import CommentRoutes from './routes/comment.routes.js'
 
 app.use('/api/v1/users', UserRouter);
 app.use('/api/v1/videos', VideoRoutes);
 app.use('/api/v1/subscription',SubscriptionRoutes)
-app.use('/api/v1/playlist',  PlaylistRoutes);
+app.use('/api/v1/playlist',PlaylistRoutes);
+app.use('/api/v1/comment',CommentRoutes);
 export { app };

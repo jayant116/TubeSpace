@@ -1,17 +1,17 @@
  import mongoose  from "mongoose";
 import mongooseAggregatePaginate from "mongoose-aggregate-paginate-v2";
-const commentSchema = new Schema(
+const commentSchema = new mongoose.Schema(
     {
         content: {
             type: String,
             required: true
         },
         video: {
-            type: Schema.Types.ObjectId,
+            type: mongoose.Schema.Types.ObjectId,
             ref: "Video"
         },
         owner: {
-            type: Schema.Types.ObjectId,
+            type: mongoose.Schema.Types.ObjectId,
             ref: "User"
         }
     },
