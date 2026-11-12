@@ -6,8 +6,9 @@ const router = Router();
 
 
 router.route("/getUserChannelSubscribers/:userId")
-    .get(getUserChannelSubscribers);
-router.route('/getSubscribedChannels').get(getSubscribedChannels)
+    .get(verifyjwt,getUserChannelSubscribers);
+
+router.route('/getSubscribedChannels').get(verifyjwt,getSubscribedChannels)
 
 router.route("/toggleSubscription/:channel_Id")
     .post(verifyjwt, toggleSubscription);

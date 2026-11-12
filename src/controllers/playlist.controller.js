@@ -37,7 +37,7 @@ const createPlaylist = asyncHandler(async (req, res) => {
 })
 
 
-  const  getUserPlaylists =asyncHandler(async (req, res) => {
+const  getUserPlaylists =asyncHandler(async (req, res) => {
     const userId = req.user._id
     //TODO: get user playlists
 
@@ -153,7 +153,7 @@ const removeVideoFromPlaylist = asyncHandler(async (req, res) => {
         }
     )
 
-    if (result.deletedCount === 0) {
+    if (removeVideo.deletedCount === 0) {
     throw new ApiError(404, "Video removal failed");
     }
 

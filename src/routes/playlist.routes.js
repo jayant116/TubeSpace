@@ -7,7 +7,7 @@ const router =Router();
 
 router.route('/').post(verifyjwt,createPlaylist);
 
-router.route('/user').get(verifyjwt,getUserPlaylists)
+router.route('/:userId').get(verifyjwt,getUserPlaylists)
 
 router.route('/:playlistId').get(verifyjwt,getPlaylistById);
 
