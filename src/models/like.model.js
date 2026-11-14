@@ -29,17 +29,29 @@ const likeSchema=new mongoose.Schema({
 // Compound unique index
 likeSchema.index(
     { video: 1, likedBy: 1 },
-    { unique: true }
+    { unique: true,
+      partialFilterExpression:{
+        video:{$type:"objectId"}
+      }
+     }
 );
 
 likeSchema.index(
     { comment: 1, likedBy: 1 },
-    { unique: true }
-);
+    { unique: true ,
+      partialFilterExpression:{
+        comment:{$type:"objectId"}
+      }
+    }
+)
 
 likeSchema.index(
     { tweet: 1, likedBy: 1 },
-    { unique: true }
+    { unique: true ,
+      partialFilterExpression:{
+        tweet:{$type:"objectId"}
+      }
+    }
 );
 
 export const Like = mongoose.model("Like",likeSchema)

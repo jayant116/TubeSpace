@@ -1,16 +1,10 @@
 import mongoose from "mongoose"
-import {Video}  from "../models/video.model"
-import { Like } from "../models/like.model"
-import { Subscription } from "../models/user.model"
-import { ApiResponse } from "../utils/ApiResponse"
+import {Video}  from "../models/video.model.js"
+import { Like } from "../models/like.model.js"
+import { Subscription } from "../models/subscription.model.js"
+import { ApiResponse } from "../utils/ApiResponse.js"
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { ApiError } from "../utils/ApiError.js"
-import {ApiResponse } from '../utils/ApiResponse.js';
-
-
-
-
-
 
 
 const getChannelStats = asyncHandler(async (req, res) => {
@@ -36,7 +30,7 @@ const getChannelStats = asyncHandler(async (req, res) => {
            
         },
         {
-            $unwind:"likedBy"
+            $unwind:"$likedBy"
         },
         {
            $count: "totalLikes"
@@ -63,40 +57,13 @@ const getChannelStats = asyncHandler(async (req, res) => {
        const totalVideo= await Video.countDocuments({owner:userId})
 
 
-       const totalSubscriber= await Video.aggregate([
-        {
-           $match:{
-              _id:new mongoose.Types.ObjectId(userId)
-           }
+       const totalSubscriber= await Subscription.countDocuments({channel:userId})
 
-        },
-        {
-            $lookup:{
-                from:"subscriptions",
-                localField:"_id",
-                foreignField:"channel",
-                as:"subscribers"
-            }
-        },
-        {
-             $unwind:"subscribers"
-        },
-        {
-            
-
-                $count:"totalSubscriber"
-            
-        }
-
-
-
-    ])
-
-    totalLikes = totalLike[0]?.totalLikes || 0;
-    totalSubscriber = totalSubscriber[0]?.totalSubscriber || 0;
+    const totalLike1 = totalLike[0]?.totalLikes || 0;
+    const totalSubscriber1 = totalSubscriber[0]?.totalSubscriber || 0;
 
   return res.status(200).json(
-    new ApiResponse(200,{getChannelStats,totalviews,totalVideo,totalSubscriber},"dashboard fetched successfully")
+    new ApiResponse(200,{getChannelStats,totalviews,totalVideo,totalLike1,totalSubscriber1},"dashboard fetched successfully")
   )
 
  
@@ -109,7 +76,7 @@ const getChannelStats = asyncHandler(async (req, res) => {
 const getChannelVideos = asyncHandler(async (req, res) => {
     // Get all the videos uploaded by the channel
 
-    const {channelId} =req.params;
+    const channelId =req.user._id;
 
     const channelvideo= await Video.find({owner:channelId})
     
@@ -120,7 +87,4 @@ const getChannelVideos = asyncHandler(async (req, res) => {
 
 })
 
-export {
-    getChannelStats, 
-    getChannelVideos
-    }
+export {getChannelStats, getChannelVideos  }
