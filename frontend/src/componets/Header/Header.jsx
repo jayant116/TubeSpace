@@ -1,0 +1,70 @@
+import React, { useState } from "react";
+import { Menu } from "lucide-react";
+
+function Header({setSideNavbar,sideNavbar}) {
+  const [user,setUser]=useState("https://ui-avatars.com/api/?name=User&background=555&color=fff")
+  const [userProfile,setUserProfile] =useState(false)
+
+     const handelEvent=()=>{
+      setUserProfile(prev=>!prev)
+     }
+
+     const setSideNavbarFuntion=()=>
+     { 
+      setSideNavbar(prev => !prev)
+          
+     }
+
+
+  return (
+    <header className="flex items-center shrink-0 justify-between bg-[#181818] text-white px-8 py-4 cursor-pointer ">
+
+      {/* Logo & */ }
+      <div className="flex gap-3">
+        <div className="pt-1" onClick={setSideNavbarFuntion}>
+         <Menu/>
+        </div>
+      <h1 className="text-2xl font-bold text-pink-600">
+        TubeSpace
+      </h1>
+      </div>
+      {/* Search */}
+      <div className="flex w-[40%]">
+        <input
+          type="text"
+          placeholder="Search videos..."
+          className="w-full bg-[#252525] border border-gray-700 px-4 py-2 rounded-l-full outline-none"
+        />
+
+        <button className="bg-[#333333] px-6 rounded-r-full hover:bg-gray-600 cursor-pointer">
+          Search
+        </button>
+      </div>
+
+      {/* Actions */}
+      <div className="flex items-center gap-4 ">
+        <button className="bg-[#181818] px-4 py-2 rounded-full border-2 border-[#181818]  hover:border-pink-600 cursor-pointer">
+          + Create
+        </button>
+
+        <div >
+          <img src={user} alt="" className=" rounded-full object-cover h-10 w-10 " onClick={handelEvent} />
+           
+         
+        { userProfile &&(
+          <div className="absolute z-20 flex-col bg-indigo-950 h-20 w-22 top-17 left-290 flex justify-center pl-2 ">
+          
+            <div>Login</div>
+            <div>.................</div>
+            <div>Logout</div>
+          </div>)
+          }
+         
+        </div>
+      </div>
+
+    </header>
+  )
+}
+
+export default Header
