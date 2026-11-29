@@ -17,7 +17,7 @@ function Header({setSideNavbar,sideNavbar}) {
 
 
   return (
-    <header className="flex items-center shrink-0 justify-between bg-[#181818] text-white px-8 py-4 cursor-pointer ">
+    <header className="flex shrink-0 z-50 items-center justify-between bg-[#181818] text-white px-8 py-4">
 
       {/* Logo & */ }
       <div className="flex gap-3">

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import Header from './componets/Header/Header'
-import { SideNav } from './SideNavbar/SideNav'
 
-
+import {Route,Routes} from 'react-router-dom'
+import { Home } from './componets/Home/Home'
+import { Video } from './Pages/Video'
 
 function App() {
 
@@ -12,9 +13,19 @@ function App() {
 
   return (
     <>
-    <div className="h-screen overflow-hidden">
+    <div className="h-screen flex flex-col ">
     <Header setSideNavbar={setSideNavbar} sideNavbar={sideNavbar} />
-    <SideNav sideNavbar={sideNavbar} />
+    <div className="flex flex-1 min-h-0 overflow-hidden">
+     {/* Routing */}
+
+    <Routes>
+      <Route path='/' element={<Home  sideNavbar={sideNavbar}/>}/>
+      <Route path='/video' element={<Video />}/>
+    </Routes>
+     
+    
+
+    </div>
     </div>
     </>
   )

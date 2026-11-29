@@ -1,8 +1,5 @@
 import React from 'react'
 import { 
-  Menu,
-  Search,
-  Home,
   House,
   Clapperboard,
   ChevronRight,
@@ -19,7 +16,7 @@ import {
 export const SideNav = ({sideNavbar}) => {
   return (
     
-    <div className={ `bg-black h-full w-50 shrink-0 overflow-y-auto [&::-webkit-scrollbar]:hidden  ${sideNavbar ? "block" : "hidden"}`}>
+   <div className={`bg-black h-full w-55 shrink-0 overflow-hidden ${sideNavbar ? "block" : "hidden"}`}>
 
       <div className='text-white '>
         <div className='ml-4 pt-4 flex flex-col gap-3  '>
