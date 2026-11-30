@@ -4,6 +4,7 @@ import Header from './componets/Header/Header'
 import {Route,Routes} from 'react-router-dom'
 import { Home } from './componets/Home/Home'
 import { Video } from './Pages/Video'
+import { Profile } from './Pages/Profile/Profile'
 
 function App() {
 
@@ -17,12 +18,12 @@ function App() {
     <Header setSideNavbar={setSideNavbar} sideNavbar={sideNavbar} />
     <div className="flex flex-1 min-h-0 overflow-hidden">
      {/* Routing */}
-
+        
     <Routes>
       <Route path='/' element={<Home  sideNavbar={sideNavbar}/>}/>
       <Route path='/video' element={<Video />}/>
+      <Route path='/profile' element={<Profile sideNavbar={sideNavbar}/>}/>
     </Routes>
-     
     
 
     </div>

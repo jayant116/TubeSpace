@@ -13,16 +13,20 @@ import {
 
 
 } from "lucide-react";
+import { useNavigate } from 'react-router-dom';
+
+
 export const SideNav = ({sideNavbar}) => {
+    const navigate = useNavigate();
   return (
     
-   <div className={`bg-black h-full w-55 shrink-0 overflow-hidden ${sideNavbar ? "block" : "hidden"}`}>
+   <div className={`bg-[#181818] h-full w-73 shrink-0 overflow-hidden ${sideNavbar ? "block" : "hidden"}`}>
 
       <div className='text-white '>
         <div className='ml-4 pt-4 flex flex-col gap-3  '>
           <div className='flex gap-3 hove'>
             <House  />
-            <div>Home</div>
+            <div onClick={()=>navigate('/')} className='cursor-pointer'>Home</div>
           </div>
     
           <div className='flex gap-3 '>

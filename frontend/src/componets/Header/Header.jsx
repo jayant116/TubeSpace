@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Menu } from "lucide-react";
+import { useNavigate } from 'react-router-dom'
 
 function Header({setSideNavbar,sideNavbar}) {
   const [user,setUser]=useState("https://ui-avatars.com/api/?name=User&background=555&color=fff")
@@ -14,6 +15,7 @@ function Header({setSideNavbar,sideNavbar}) {
       setSideNavbar(prev => !prev)
           
      }
+     const navigate = useNavigate();
 
 
   return (
@@ -52,11 +54,14 @@ function Header({setSideNavbar,sideNavbar}) {
            
          
         { userProfile &&(
-          <div className="absolute z-20 flex-col bg-indigo-950 h-20 w-22 top-17 left-290 flex justify-center pl-2 ">
+          <div className="absolute z-20 flex-col bg-indigo-950 h-28 w-22 top-17 left-290 flex justify-center pl-2 ">
           
             <div>Login</div>
+               <div>.................</div>
+             <div onClick={() => {navigate('/profile') ,handelEvent()}} className='cursor-pointer'>profile</div>
             <div>.................</div>
             <div>Logout</div>
+
           </div>)
           }
          
