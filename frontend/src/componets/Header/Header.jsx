@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { Menu } from "lucide-react";
 import { useNavigate } from 'react-router-dom'
+import { Login } from "../Login/Login";
 
 function Header({setSideNavbar,sideNavbar}) {
   const [user,setUser]=useState("https://ui-avatars.com/api/?name=User&background=555&color=fff")
   const [userProfile,setUserProfile] =useState(false)
+  const [login,setLogin]=useState(false)
 
      const handelEvent=()=>{
       setUserProfile(prev=>!prev)
@@ -16,7 +18,18 @@ function Header({setSideNavbar,sideNavbar}) {
           
      }
      const navigate = useNavigate();
+     
+     function onClickOnPopUpOption(btn)
+     {
+     handelEvent();
+      if(btn=='login')
+      {
+         setLogin(true)
+      }
+      else{
 
+      }
+     }
 
   return (
     <header className="flex shrink-0 z-50 items-center justify-between bg-[#181818] text-white px-8 py-4">
@@ -45,7 +58,7 @@ function Header({setSideNavbar,sideNavbar}) {
 
       {/* Actions */}
       <div className="flex items-center gap-4 ">
-        <button className="bg-[#181818] px-4 py-2 rounded-full border-2 border-[#181818]  hover:border-pink-600 cursor-pointer">
+        <button className="bg-[#181818] px-4 py-2 rounded-full border-2 border-[#181818]  hover:border-pink-600 cursor-pointer" onClick={()=> navigate('/upload')}>
           + Create
         </button>
 
@@ -54,19 +67,25 @@ function Header({setSideNavbar,sideNavbar}) {
            
          
         { userProfile &&(
-          <div className="absolute z-20 flex-col bg-indigo-950 h-28 w-22 top-17 left-290 flex justify-center pl-2 ">
+          <div className="absolute z-20 flex-col bg-indigo-950 h-28 w-22 top-17 left-350 flex justify-center pl-2 ">
           
-            <div>Login</div>
+            <div onClick={() => onClickOnPopUpOption('login')}>Login</div>
                <div>.................</div>
-             <div onClick={() => {navigate('/profile') ,handelEvent()}} className='cursor-pointer'>profile</div>
-            <div>.................</div>
-            <div>Logout</div>
+              <div onClick={() => {navigate("/profile") ,handelEvent()}} className='cursor-pointer'>profile</div>
+              <div>.................</div>
+              <div onClick={() => onClickOnPopUpOption('login')}>Logout</div>
 
           </div>)
           }
          
         </div>
       </div>
+
+      {
+          login && <div className="z-10 absolute top-100 left-100">
+            <Login/>
+          </div>
+      }
 
     </header>
   )

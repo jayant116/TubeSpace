@@ -5,6 +5,7 @@ import {Route,Routes} from 'react-router-dom'
 import { Home } from './componets/Home/Home'
 import { Video } from './Pages/Video'
 import { Profile } from './Pages/Profile/Profile'
+import { VideoUpload } from './Pages/VideoUpload/VideoUpload'
 
 function App() {
 
@@ -23,6 +24,7 @@ function App() {
       <Route path='/' element={<Home  sideNavbar={sideNavbar}/>}/>
       <Route path='/video' element={<Video />}/>
       <Route path='/profile' element={<Profile sideNavbar={sideNavbar}/>}/>
+       <Route path='/upload' element={<VideoUpload sideNavbar={sideNavbar}/>}/>
     </Routes>
     
 

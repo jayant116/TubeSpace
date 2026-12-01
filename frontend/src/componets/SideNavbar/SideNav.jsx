@@ -17,6 +17,7 @@ import { useNavigate } from 'react-router-dom';
 
 
 export const SideNav = ({sideNavbar}) => {
+   
     const navigate = useNavigate();
   return (
     
