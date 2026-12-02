@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react'
-
+import axios from "axios";
 
  const SignUp = () => {
 
@@ -10,11 +10,23 @@ import React, { useState } from 'react'
   const [email,setEmail]=useState("")
   const [password,setPassword]=useState("")
 
-   console.log("User Avatar:", useravatar);
-console.log("Full Name:", fullname);
-console.log("Username:", username);
-console.log("Email:", email);
-console.log("Password:", password);
+   const uploadImg=async(e)=>{
+        const files=e.target.files
+        
+        const data=new FormData()
+
+        data.append('file',files[0])
+
+        data.append('upload_preset','Tubespace')
+
+          try{
+            const response=await axios.post("https://api.cloudinary.com/v1_1/ahhjmyh4/image/upload",data)
+            setUseravatar(response.data?.secure_url)
+          }catch(err) {
+            console.log(err)
+          }
+
+   }
 
   return (
     <div className='flex h-full w-full items-center justify-center'>
@@ -90,6 +102,7 @@ console.log("Password:", password);
         type="file"
         accept="image/*"
         className="hidden"
+        onChange={(e)=>uploadImg(e)}
       />
     </label>
 
