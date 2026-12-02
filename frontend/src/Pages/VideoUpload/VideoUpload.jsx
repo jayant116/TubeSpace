@@ -1,9 +1,17 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { SideNav } from '../../componets/SideNavbar/SideNav'
 import { useNavigate } from 'react-router-dom'
 export const VideoUpload = ({sideNavbar}) => {
     
   const navigate = useNavigate();
+
+  const [title,setTitle]=useState("")
+  const [description,setDescription]=useState("")
+  const [thumbnail,setThumbnail]=useState("")
+  const [video,setVideo]=useState()
+
+  console.log(title)
+  console.log(description)
 
   return (
     <div className='flex flex-row h-full w-full bg-[#181818]'>
@@ -20,18 +28,21 @@ export const VideoUpload = ({sideNavbar}) => {
               
             </div>
             <div className='w-full h-min-0 flex flex-col gap-5 items-center mt-10'>
-            <input type="text" placeholder='Title of Video' className='w-70 bg-transparent border border-gray-500 
+            <input type="text" placeholder='Title of Video' 
+                 value={title}
+                 onChange={(e)=>setTitle(e.target.value)}
+                 className='w-70 bg-transparent border border-gray-500 
                   rounded-lg p-2 text-white outline-none resize-none
                   focus:border-blue-500' />
               <textarea
                   placeholder="Description..."
+                  value={description}
+                  onChange={(e)=>setDescription(e.target.value)}
                   className="w-70  bg-transparent border border-gray-500 
                   rounded-lg p-3 text-white outline-none resize-none
                   focus:border-blue-500 overflow-hidden overflow-y-auto [&::-webkit-scrollbar]:hidden"
                 />
-            <input type="text" placeholder='Category' className='w-70 bg-transparent border border-gray-500 
-                  rounded-lg p-2 text-white outline-none resize-none
-                  focus:border-blue-500'/>
+            
             </div>
 
           <div className='flex flex-col gap-5 p-5 items-center'>
@@ -43,6 +54,7 @@ export const VideoUpload = ({sideNavbar}) => {
               <input
                 type="file"
                 accept="image/*"
+                
                 className='w-full text-sm text-gray-400
                 file:mr-4 file:py-2 file:px-4
                 file:rounded-lg file:border-0

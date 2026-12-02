@@ -1,16 +1,24 @@
 import React from 'react'
 import { ThumbsUp, ThumbsDown } from 'lucide-react'
-import { Comment } from '../componets/comment/Comment'
-import { RightVideoCard } from '../componets/RightVideoCard/RightVideoCard'
+import { Comment } from '../../componets/comment/Comment'
+import { RightVideoCard } from '../../componets/RightVideoCard/RightVideoCard'
+import { SideNav } from '../../componets/SideNavbar/SideNav'
 
-export const Video = () => {
+export const Video = ({sideNavbar}) => {
+
+  console.log(sideNavbar)
   return (
-    <div className='flex flex-row h-full w-full overflow-hiddenbg-[#181818] bg-[#181818]'>
-    <div className='h-full w-5xl  shrink-0 hide-scrollbar overflow-y-auto m-2'>
-     <div className=' h-120 w-5xl '>
+    <div className='flex flex-row h-full w-full overflow-hidden bg-[#181818] '>
+      <SideNav className='h-full w-30' sideNavbar={sideNavbar} />
+    <div
+  className={`h-full shrink-0 hide-scrollbar overflow-y-auto m-2 ${
+    sideNavbar ? "w-3xl" : "w-5xl"
+  }`}
+>
+     <div className=' h-120 w-full '>
        <video src="https://www.pexels.com/download/video/34279733/" className='w-full h-full object-cover rounded-2xl' autoPlay loop  playsInline controls></video>
      </div>
-     <div className='bg-[#181818] min-h-100 w-5xl'>
+     <div className='bg-[#181818] min-h-100 w-full'>
       <div className='h-20 w-full '>
         <div className='flex flex-col gap-3'>
          <div className='text-white'>
@@ -67,8 +75,8 @@ export const Video = () => {
          <img src="https://media.istockphoto.com/id/1331236352/photo/women-choosing-jewelry-from-jewelry-shop.jpg?b=1&s=612x612&w=0&k=20&c=80-tfM15gzGuQjWYQkJJgQH8LGga_jKkQbeONp85x20=" alt="" className='h-10 w-10  rounded-4xl' />
          </div>
          <div className='flex flex-col gap-2'>
-         <input type="text" placeholder='Add a Comment...' className='h-7 border-none outline-none focus:outline-none focus:ring-0'/>
-         <div className='border w-230 h-0 border-[#3F3F3F]'></div>
+         <input type="text" placeholder='Add a Comment...' className='h-7 w-full border-none outline-none focus:outline-none focus:ring-0'/>
+         <div className='border w-full h-0 border-[#3F3F3F]'></div>  
          </div>
       </div>
       </div>

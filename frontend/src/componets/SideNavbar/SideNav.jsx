@@ -21,7 +21,7 @@ export const SideNav = ({sideNavbar}) => {
     const navigate = useNavigate();
   return (
     
-   <div className={`bg-[#181818] h-full w-73 shrink-0 overflow-hidden ${sideNavbar ? "block" : "hidden"}`}>
+   <div className={`bg-[#181818] h-full w-73 shrink-0 overflow-y-auto ${sideNavbar ? "block" : "hidden"} `}>
 
       <div className='text-white '>
         <div className='ml-4 pt-4 flex flex-col gap-3  '>

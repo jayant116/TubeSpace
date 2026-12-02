@@ -1,6 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { ThumbsUp, ThumbsDown } from 'lucide-react'
 export const Comment = () => {
+
+  const [comment,setComment]=useState()
+  
+
   return (
     <div className=' w-full h-28 flex flex-row gap-4 text-white'>
        <div className='object-cover'>

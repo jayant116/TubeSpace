@@ -1,0 +1,116 @@
+
+import React, { useState } from 'react'
+
+
+ const SignUp = () => {
+
+  const [useravatar,setUseravatar]=useState("https://media.istockphoto.com/id/2228643901/photo/isolated-cartoon-man-avatar-blue-hoodie-and-goatee.jpg?b=1&s=612x612&w=0&k=20&c=Vk7x_SlOAOEEtXV6V2OOYNtVGs-oCyfjKxu5oq9mFuM=")
+  const [fullname,setFullname]=useState("")
+  const [username,setUsername]=useState("")
+  const [email,setEmail]=useState("")
+  const [password,setPassword]=useState("")
+
+   console.log("User Avatar:", useravatar);
+console.log("Full Name:", fullname);
+console.log("Username:", username);
+console.log("Email:", email);
+console.log("Password:", password);
+
+  return (
+    <div className='flex h-full w-full items-center justify-center'>
+
+      <div className='h-150 w-110 bg-slate-700 border-2 border-stone-400 text-white rounded-lg'>
+
+        {/* Header */}
+        <div className='w-full flex flex-row gap-2 justify-center mt-7'>
+
+          <div className='h-10 w-10'>
+            <img
+              src="/youtube-logo.png"
+              alt="YouTube"
+              className='h-full w-full object-contain'
+            />
+          </div>
+
+          <div className='mt-2 text-lg font-semibold'>
+            Sign Up
+          </div>
+
+        </div>
+
+        {/* Input Fields */}
+        <div className='w-full flex flex-col gap-5 items-center mt-10'>
+
+          <input
+            type="text"
+            placeholder='Full Name'
+            value={fullname}
+            onChange={(e)=>setFullname(e.target.value)}
+
+            className='w-70 bg-transparent border border-gray-500 rounded-lg p-2 text-white outline-none focus:border-blue-500'
+          />
+
+          <input
+            type="text"
+            placeholder='Username'
+            value={username}
+            onChange={(e)=>setUsername(e.target.value)}
+            className='w-70 bg-transparent border border-gray-500 rounded-lg p-2 text-white outline-none focus:border-blue-500'
+          />
+
+          <input
+            type="email"
+            placeholder='Email'
+            value={email}
+            onChange={(e)=>setEmail(e.target.value)}
+            className='w-70 bg-transparent border border-gray-500 rounded-lg p-2 text-white outline-none focus:border-blue-500'
+          />
+
+          <input
+            type="password"
+            placeholder='Password'
+            value={password}
+            onChange={(e)=>setPassword(e.target.value)}
+            className='w-70 bg-transparent border border-gray-500 rounded-lg p-2 text-white outline-none focus:border-blue-500'
+          />
+
+        </div>
+        <div>
+        
+            <label className="flex flex-col items-center gap-2 cursor-pointer mt-2">
+      <div className="w-20 h-20 rounded-full bg-gray-700 flex items-center justify-center text-3xl text-white ">
+        <img src={useravatar} alt="" className='w-full h-full object-cover rounded-full'/>
+      </div>
+
+      <span className="text-sm text-pink-500">
+        Upload Profile Picture
+      </span>
+
+      <input
+        type="file"
+        accept="image/*"
+        className="hidden"
+      />
+    </label>
+
+        </div>
+
+        {/* Buttons */}
+        <div className='flex justify-center gap-3 mt-7'>
+
+          <button className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
+            Sign Up
+          </button>
+
+          <button className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
+            Cancel
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  )
+}
+
+export {SignUp}

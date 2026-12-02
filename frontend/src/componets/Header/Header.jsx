@@ -67,7 +67,7 @@ function Header({setSideNavbar,sideNavbar}) {
            
          
         { userProfile &&(
-          <div className="absolute z-20 flex-col bg-indigo-950 h-28 w-22 top-17 left-350 flex justify-center pl-2 ">
+          <div className="absolute z-20 flex-col bg-indigo-950 h-28 w-22 top-17 left-340 flex justify-center pl-2 ">
           
             <div onClick={() => onClickOnPopUpOption('login')}>Login</div>
                <div>.................</div>
@@ -82,8 +82,8 @@ function Header({setSideNavbar,sideNavbar}) {
       </div>
 
       {
-          login && <div className="z-10 absolute top-100 left-100">
-            <Login/>
+          login && <div className="z-10 absolute top-50 left-150">
+            <Login setLogin={setLogin} />
           </div>
       }
 

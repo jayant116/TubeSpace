@@ -1,10 +1,61 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+export const Login = ({setLogin}) => {
+  
+   const [password,setPassword]=useState("")
+   const [username,setUsername]=useState("")
+    console.log("password-",password)
+      console.log("username-",username)
+   const navigate=useNavigate()
 
-export const Login = () => {
+  function handleCancelAuthentication()
+  {
+     setLogin((prev)=>!prev)
+  }
   return (
-    <div className='h-120 w-120 bg-amber-600'>
+    
+        <div className='flex h-full w-full items-center justify-center '>
+          <div className='h-100 w-110 bg-slate-700 border-2 border-stone-400 text-white'>
+            <div className='w-full h-min-0 flex flex-row gap-2 justify-center mt-7'>
+              
+              <div className='object-cover h-10 w-10'>
+              <img src="/youtube-logo.png" alt="" className='h-full w-full object-contain' />
+              </div>
+              <div className='mt-2'>Login</div>
+              
+            </div>
+            <div className='w-full h-min-0 flex flex-col gap-5 items-center mt-10'>
+            <input type="text" placeholder='UserName' value={username} onChange={(e)=>setUsername(e.target.value)} className='w-70 bg-transparent border border-gray-500 
+                  rounded-lg p-2 text-white outline-none resize-none
+                  focus:border-blue-500' />
+              
+            <input type="password" placeholder='password' value={password} onChange={(e)=>setPassword(e.target.value)} className='w-70 bg-transparent border border-gray-500 
+                  rounded-lg p-2 text-white outline-none resize-none
+                  focus:border-blue-500'/>
+            </div>
+
       
- 
-    </div>
+
+          <div className='flex justify-center gap-3 mt-6'>
+
+            <button className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
+              Login
+            </button>
+
+            <button
+              onClick={() => {navigate('/signup');handleCancelAuthentication();}}
+              className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full  hover:bg-white hover:text-black transition cursor-pointer'
+            >
+              SignUP
+            </button>
+            <button onClick={handleCancelAuthentication} className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
+              Cancel
+            </button>
+
+          </div>
+
+          </div>
+        </div>
+
   )
 }
