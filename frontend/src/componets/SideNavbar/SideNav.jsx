@@ -14,7 +14,7 @@ import {
 
 } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
-
+import { SubscriptionHome } from '../Subscription/SubscriptionHome';
 
 export const SideNav = ({sideNavbar}) => {
    
@@ -35,10 +35,10 @@ export const SideNav = ({sideNavbar}) => {
             <div >Short</div>
           </div>
 
-          <div className='flex gap-3 '>
+          {/* <div className='flex gap-3 '>
             < Clapperboard/>
             <div >Subscription</div>
-          </div>
+          </div> */}
 
 
           <div className="w-full border-b border-gray-700"></div>
@@ -83,6 +83,14 @@ export const SideNav = ({sideNavbar}) => {
          <div className='ml-4 pt-4 flex flex-col gap-3 cursor-pointer'>
            <div  className='flex gap-2'>
             <div>Subscription</div>
+            <ChevronRight/>
+          </div>
+          <div className=' mt-1 w-55'>
+              < SubscriptionHome/>
+               < SubscriptionHome/>
+                < SubscriptionHome/>
+                 < SubscriptionHome/> 
+
           </div>
 
 

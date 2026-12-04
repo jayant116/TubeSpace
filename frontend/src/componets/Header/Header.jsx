@@ -36,7 +36,7 @@ function Header({setSideNavbar,sideNavbar}) {
 
       {/* Logo & */ }
       <div className="flex gap-3">
-        <div className="pt-1" onClick={setSideNavbarFuntion}>
+        <div className="pt-1 cursor-pointer" onClick={setSideNavbarFuntion}>
          <Menu/>
         </div>
       <h1 className="text-2xl font-bold text-pink-600">
@@ -63,11 +63,11 @@ function Header({setSideNavbar,sideNavbar}) {
         </button>
 
         <div >
-          <img src={user} alt="" className=" rounded-full object-cover h-10 w-10 " onClick={handelEvent} />
+          <img src={user} alt="" className=" rounded-full object-cover h-10 w-10 cursor-pointer" onClick={handelEvent} />
            
          
         { userProfile &&(
-          <div className="absolute z-20 flex-col bg-indigo-950 h-28 w-22 top-17 left-340 flex justify-center pl-2 ">
+          <div className="absolute z-20 flex-col bg-indigo-950 h-30 w-22 top-17 left-340 flex justify-center pl-3 cursor-pointer">
           
             <div onClick={() => onClickOnPopUpOption('login')}>Login</div>
                <div>.................</div>
