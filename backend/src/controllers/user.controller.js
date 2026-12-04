@@ -310,7 +310,7 @@ const loginUser=asyncHandler(async(req,res)=>{
     
 
      return res.status(200).
-     json(new ApiError(400,user,"avatar updated successfully"))
+     json(new ApiResponse(400,user,"avatar updated successfully"))
 
   })
    
@@ -345,7 +345,7 @@ const loginUser=asyncHandler(async(req,res)=>{
     
 
      return res.status(200).
-     json(new ApiError(400,user,"coverImage updated successfully"))
+     json(new ApiResponse(400,user,"coverImage updated successfully"))
 
   })
 
@@ -489,11 +489,31 @@ const loginUser=asyncHandler(async(req,res)=>{
 
  })
 
+  const getUser=asyncHandler(async(req,res)=>{
+
+   const {ownerId} =req.params;
+
+   
+   const response  = await User.findById(ownerId)
+
+   if(!response)
+   {
+      throw new ApiError(404,"owner Not found")
+   }
+
+   return res.status(200).
+   json(
+      new ApiResponse(200,response,"owner details fetched successfuly")
+   )
+
+
+  })
 
 
 
 
 
-export { registerUser,loginUser,logoutUser,getCurrentUser,refreshAccessToken,changeCurrentPassword,updateAccountDetails,updateUserAvatar,getWatchHistory,getUserChannelProfile,updateUserCoverImage };
+
+export { registerUser,loginUser,logoutUser,getCurrentUser,refreshAccessToken,changeCurrentPassword,updateAccountDetails,updateUserAvatar,getWatchHistory,getUserChannelProfile,updateUserCoverImage,getUser };
 
 

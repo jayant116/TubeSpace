@@ -7,6 +7,8 @@ import { Video } from './Pages/Video/Video.jsx'
 import { Profile } from './Pages/Profile/Profile'
 import { VideoUpload } from './Pages/VideoUpload/VideoUpload'
 import { SignUp } from './Pages/SignUp/SignUp.jsx'
+
+
 function App() {
 
  const [sideNavbar,setSideNavbar]=useState(true);
@@ -22,10 +24,10 @@ function App() {
         
     <Routes>
       <Route path='/' element={<Home  sideNavbar={sideNavbar}/>}/>
-      <Route path='/video' element={<Video  sideNavbar={sideNavbar}/>}/>
+      <Route path='/video/:videoId' element={<Video  sideNavbar={sideNavbar}/>}/>
       <Route path='/profile' element={<Profile sideNavbar={sideNavbar}/>}/>
        <Route path='/upload' element={<VideoUpload sideNavbar={sideNavbar}/>}/>
-       <Route path='/signup' element={<SignUp/>}/>
+       <Route path='/signup' element={<SignUp sideNavbar={sideNavbar}/>}/>
     </Routes>
     
 

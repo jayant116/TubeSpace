@@ -1,15 +1,18 @@
 
 import React, { useState } from 'react'
 import axios from "axios";
+import { useNavigate } from 'react-router-dom';
+import { SideNav } from '../../componets/SideNavbar/SideNav';
+ const SignUp = ({sideNavbar}) => {
 
- const SignUp = () => {
+  const navigate =useNavigate()
 
   const [useravatar,setUseravatar]=useState("https://media.istockphoto.com/id/2228643901/photo/isolated-cartoon-man-avatar-blue-hoodie-and-goatee.jpg?b=1&s=612x612&w=0&k=20&c=Vk7x_SlOAOEEtXV6V2OOYNtVGs-oCyfjKxu5oq9mFuM=")
   const [fullname,setFullname]=useState("")
   const [username,setUsername]=useState("")
   const [email,setEmail]=useState("")
   const [password,setPassword]=useState("")
-
+  
    const uploadImg=async(e)=>{
         const files=e.target.files
         
@@ -30,8 +33,13 @@ import axios from "axios";
 
   return (
     <div className='flex h-full w-full items-center justify-center'>
-
-      <div className='h-150 w-110 bg-slate-700 border-2 border-stone-400 text-white rounded-lg'>
+       
+       <div className='flex flex-row h-full w-full' >
+       <SideNav sideNavbar={sideNavbar} />
+      
+       <img src="https://images.pexels.com/photos/11730636/pexels-photo-11730636.jpeg" alt="signup page img error" className='w-full' />
+       </div>
+      <div className='h-150 w-110 bg-slate-700 border-2 border-stone-400 text-white rounded-lg absolute z-20'>
 
         {/* Header */}
         <div className='w-full flex flex-row gap-2 justify-center mt-7'>
@@ -115,7 +123,9 @@ import axios from "axios";
             Sign Up
           </button>
 
-          <button className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
+          <button 
+            onClick={()=>navigate('/')}
+          className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
             Cancel
           </button>
 

@@ -1,22 +1,68 @@
 import React, { useState } from 'react'
 import { SideNav } from '../../componets/SideNavbar/SideNav'
 import { useNavigate } from 'react-router-dom'
+import axios from "axios";
 export const VideoUpload = ({sideNavbar}) => {
     
   const navigate = useNavigate();
 
+  
+
   const [title,setTitle]=useState("")
   const [description,setDescription]=useState("")
-  const [thumbnail,setThumbnail]=useState("")
-  const [video,setVideo]=useState()
+  const [thumbnail,setThumbnail]=useState(null)
+  const [newvideo,setVideo]=useState(null)
+ 
 
-  console.log(title)
-  console.log(description)
+  const [loading,setLoading] =useState(false)
+
+const handleUpload = async () => {
+  if (!title || !description || !thumbnail || !newvideo) {
+    alert("Please fill all fields and select both files");
+    return;
+  }
+
+  try {
+    setLoading(true);
+
+    const formData = new FormData();
+
+    formData.append("title", title);
+    formData.append("description", description);
+    formData.append("newvideo", newvideo);
+    formData.append("thumbnail", thumbnail);
+
+    const response = await axios.post(
+      "/api/v1/videos/publish",
+      formData,
+      {
+        withCredentials: true,
+      }
+    );
+
+    console.log("Upload successful:", response.data);
+
+    alert("Video uploaded successfully!");
+
+    navigate("/");
+  } catch (error) {
+    console.error("Upload failed:", error.response?.data || error.message);
+
+    alert(
+      error.response?.data?.message || "Video upload failed"
+    );
+  } finally {
+    setLoading(false);
+  }
+};
+
+console.log(sideNavbar)
 
   return (
     <div className='flex flex-row h-full w-full bg-[#181818]'>
       
         <SideNav sideNavbar={sideNavbar}/>
+        
         <div className='flex h-full w-full items-center justify-center '>
           <div className='h-130 w-160 bg-slate-700 border-2 border-stone-400 text-white'>
             <div className='w-full h-min-0 flex flex-row gap-2 justify-center mt-7'>
@@ -54,7 +100,7 @@ export const VideoUpload = ({sideNavbar}) => {
               <input
                 type="file"
                 accept="image/*"
-                
+                onChange={(e)=>setThumbnail(e.target.files[0])}
                 className='w-full text-sm text-gray-400
                 file:mr-4 file:py-2 file:px-4
                 file:rounded-lg file:border-0
@@ -70,6 +116,7 @@ export const VideoUpload = ({sideNavbar}) => {
               <input
                 type="file"
                 accept="video/*"
+                onChange={(e)=>setVideo(e.target.files[0])}
                 className='w-full text-sm text-gray-400
                 file:mr-4 file:py-2 file:px-4
                 file:rounded-lg file:border-0
@@ -79,10 +126,17 @@ export const VideoUpload = ({sideNavbar}) => {
             </div>
 
           </div>
+           
+           {
+            loading && 
+            <div className="text-pink-500 text-sm text-center mt-4">
+            Uploading your video... Please wait.
+          </div>
+           }
 
           <div className='flex justify-center gap-3 mt-6'>
 
-            <button className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
+            <button onClick={handleUpload} className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
               Upload
             </button>
 

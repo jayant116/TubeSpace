@@ -1,11 +1,44 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
+
 export const Login = ({setLogin}) => {
   
    const [password,setPassword]=useState("")
    const [username,setUsername]=useState("")
-    console.log("password-",password)
-      console.log("username-",username)
+    
+   const [loading,setLoading] =useState(false)
+
+   const handleLogin=async ()=>{
+     if(!username || !password)
+     {
+      alert('all fields are required')
+      return;
+     }
+   
+    try{
+       
+      setLoading(true)
+
+      
+      const uploadVideo= await axios.post('/api/v1/users/login',{ username, password },{withCredentials:true})
+
+       console.log("Upload successful:", uploadVideo.data);
+
+       alert('login successfull')
+    }catch(err){
+      alert(
+    err.response?.data?.message ||
+    err.response?.data?.error ||
+    err.message ||
+    "Login failed"
+  );
+    }finally{
+    
+    setLoading(false)
+    }
+
+  }
    const navigate=useNavigate()
 
   function handleCancelAuthentication()
@@ -38,7 +71,8 @@ export const Login = ({setLogin}) => {
 
           <div className='flex justify-center gap-3 mt-6'>
 
-            <button className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
+            <button onClick={handleLogin} className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer 
+             '>
               Login
             </button>
 

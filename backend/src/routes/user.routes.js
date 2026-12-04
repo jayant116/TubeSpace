@@ -1,4 +1,4 @@
-import Router from 'express';
+import {Router} from 'express';
 import { registerUser } from '../controllers/user.controller.js';
 import {upload} from "../middlewares/multer.middleware.js"
 
@@ -13,6 +13,7 @@ import {updateUserAvatar} from "../controllers/user.controller.js"
 import {getWatchHistory} from "../controllers/user.controller.js"
 import { updateUserCoverImage} from "../controllers/user.controller.js"
 import {getUserChannelProfile} from "../controllers/user.controller.js"
+import { getUser } from '../controllers/user.controller.js';
 const router = Router();
 router.route('/register').post(upload.fields([
     {
@@ -43,6 +44,7 @@ router.route('/cover-image').patch(verifyjwt,upload.single("coverImage"), update
 router.route('').post(verifyjwt,logoutUser)
 router.route('/history').get(verifyjwt,getWatchHistory)
 router.route('/c/:username').get(verifyjwt,getUserChannelProfile)
+router.route('/getUser/:ownerId').get(getUser)
 
 
 export default router;

@@ -1,12 +1,65 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { ThumbsUp, ThumbsDown } from 'lucide-react'
 import { Comment } from '../../componets/comment/Comment'
 import { RightVideoCard } from '../../componets/RightVideoCard/RightVideoCard'
 import { SideNav } from '../../componets/SideNavbar/SideNav'
 
+import { useParams } from "react-router-dom";
+import { useEffect } from 'react';
+import axios from 'axios';
+
+
+
 export const Video = ({sideNavbar}) => {
 
-  console.log(sideNavbar)
+    const {videoId}  =useParams()
+    const [videodetail,setVideo]=useState({})
+    const [ownerdetails,setOwnerdatils]=useState({})
+   
+    // get video 
+  useEffect(()=>{
+  
+    const handleVideoReq= async()=>{
+         try{
+
+    const response= await axios.get(`/api/v1/videos/getvideo/${videoId}`)
+
+     setVideo(response.data.data)
+
+   }catch(error){
+    console.log(error)
+     alert('video has some error while loading');
+   }
+    }
+
+   handleVideoReq()
+    
+  },[videoId])
+   
+  // get owner
+
+  useEffect(()=>{
+   if (!videodetail.owner) return;
+    const handleOwnerReq= async()=>{
+         try{
+
+    const response= await axios.get(`/api/v1/users/getUser/${videodetail.owner}`)
+
+     setOwnerdatils(response.data.data)
+    console.log("API response:", response.data.data);
+     
+
+   }catch(error){
+    console.log(error)
+     alert('error while fetching owner deatils');
+   }
+    }
+
+   handleOwnerReq()
+    
+  },[videodetail.owner])
+   
+
   return (
     <div className='flex flex-row h-full w-full overflow-hidden bg-[#181818] '>
       <SideNav className='h-full w-30' sideNavbar={sideNavbar} />
@@ -16,16 +69,16 @@ export const Video = ({sideNavbar}) => {
   }`}
 >
      <div className=' h-120 w-full '>
-       <video src="https://www.pexels.com/download/video/34279733/" className='w-full h-full object-cover rounded-2xl' autoPlay loop  playsInline controls></video>
+       <video src={videodetail.videoFile} className='w-full h-full object-cover rounded-2xl' autoPlay loop  playsInline controls></video>
      </div>
      <div className='bg-[#181818] min-h-100 w-full'>
       <div className='h-20 w-full '>
         <div className='flex flex-col gap-3'>
          <div className='text-white'>
-           <h1>JavaScripts for Beginners</h1>
+           <h1>J{videodetail.title}</h1>
          </div>
          <div className='flex flex-row gap-3 text-white'>
-            <div><img src="https://media.istockphoto.com/id/1292435524/photo/mother-and-daughter-having-fun-at-the-park.jpg?b=1&s=612x612&w=0&k=20&c=gvWVJHnAI0zQKH3hahOZXhas6XFs7S1RH6-JYscpFzU=" alt="" className='h-10 w-10 rounded-4xl'/></div>
+            <div><img src={ownerdetails.avatar} alt="" className='h-10 w-10 rounded-4xl'/></div>
             <div>
                 <div>
                    Demo
@@ -62,7 +115,7 @@ export const Video = ({sideNavbar}) => {
       <div className='flex flex-col gap-1.5 m-3'>
 
         <h1>2026-11-29</h1>
-        <h1>this is coll</h1>
+        <h2>{videodetail.description}</h2>
       </div>
       </div>
       <div className='flex flex-col gap-2'>
