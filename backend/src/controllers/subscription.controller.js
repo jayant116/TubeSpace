@@ -13,7 +13,7 @@ const toggleSubscription  =asyncHandler(async(req,res)=>{
         if(!channel_Id)    throw new ApiError(400, "Channel ID is required");
         if(!subscriber_Id) throw new ApiError(400, "Subscriber ID is required");
         
-        
+        if(channel_Id==subscriber_Id)  throw new ApiError(400, "You cannot subscribe to your own channel");
 
         const sub= await Subscription.findOne({channel:channel_Id,subscriber:subscriber_Id})
 
@@ -98,6 +98,23 @@ const getSubscribedChannels = asyncHandler(async (req, res) => {
     )
 })
 
+const SubscribedStatus =asyncHandler(async (req,res)=>{
+          
+       const userId=  req.user._id;
+
+       const {channel_Id} =req.params
 
 
-export {toggleSubscription,getUserChannelSubscribers,getSubscribedChannels}
+       const response = await Subscription.findOne({subscriber:userId,channel:channel_Id})
+
+       
+
+       return res.status(200)
+       .json( new ApiResponse(200,response,Boolean(response),"SubscribedStatus successfully fetched"))
+
+
+})
+
+
+
+export {toggleSubscription,getUserChannelSubscribers,getSubscribedChannels,SubscribedStatus}

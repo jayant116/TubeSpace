@@ -7,15 +7,17 @@ import { SideNav } from '../../componets/SideNavbar/SideNav';
 
   const navigate =useNavigate()
 
-  const [useravatar,setUseravatar]=useState("https://media.istockphoto.com/id/2228643901/photo/isolated-cartoon-man-avatar-blue-hoodie-and-goatee.jpg?b=1&s=612x612&w=0&k=20&c=Vk7x_SlOAOEEtXV6V2OOYNtVGs-oCyfjKxu5oq9mFuM=")
+  const [useravatarwithlink,setUseravatarwithlink]=useState("https://media.istockphoto.com/id/2228643901/photo/isolated-cartoon-man-avatar-blue-hoodie-and-goatee.jpg?b=1&s=612x612&w=0&k=20&c=Vk7x_SlOAOEEtXV6V2OOYNtVGs-oCyfjKxu5oq9mFuM=")
   const [fullname,setFullname]=useState("")
   const [username,setUsername]=useState("")
   const [email,setEmail]=useState("")
   const [password,setPassword]=useState("")
+  const [useravatar,setUseravatar]=useState(null)
+   
   
    const uploadImg=async(e)=>{
         const files=e.target.files
-        
+        setUseravatar(files[0])
         const data=new FormData()
 
         data.append('file',files[0])
@@ -24,12 +26,49 @@ import { SideNav } from '../../componets/SideNavbar/SideNav';
 
           try{
             const response=await axios.post("https://api.cloudinary.com/v1_1/ahhjmyh4/image/upload",data)
-            setUseravatar(response.data?.secure_url)
+            setUseravatarwithlink(response.data?.secure_url)
           }catch(err) {
             console.log(err)
           }
 
    }
+     
+   //backend
+    
+   const SignUpHandler=async()=>{
+     
+       try{
+
+        const data= new FormData()
+         if (!fullname || !username || !email || !password) {
+          alert("Please fill in all the required fields.");
+          return;
+        }
+        if(!username)
+        {
+          alert("please upload avatar")
+        }
+        data.append('fullName',fullname)
+        data.append('avatar',useravatar)
+        data.append('username',username)
+        data.append('email',email)
+        data.append('password',password)
+       
+
+        const response= await axios.post('/api/v1/users/register',data)
+
+        alert("Account created successfully!")
+        navigate('/')
+       }catch(err){
+         console.log(err)
+         alert("Registration failed. Please try again.")
+       }
+
+
+
+   }
+
+
 
   return (
     <div className='flex h-full w-full items-center justify-center'>
@@ -99,7 +138,7 @@ import { SideNav } from '../../componets/SideNavbar/SideNav';
         
             <label className="flex flex-col items-center gap-2 cursor-pointer mt-2">
       <div className="w-20 h-20 rounded-full bg-gray-700 flex items-center justify-center text-3xl text-white ">
-        <img src={useravatar} alt="" className='w-full h-full object-cover rounded-full'/>
+        <img src={useravatarwithlink} alt="" className='w-full h-full object-cover rounded-full'/>
       </div>
 
       <span className="text-sm text-pink-500">
@@ -119,7 +158,7 @@ import { SideNav } from '../../componets/SideNavbar/SideNav';
         {/* Buttons */}
         <div className='flex justify-center gap-3 mt-7'>
 
-          <button className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
+          <button onClick={SignUpHandler} className='bg-[#303030] text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition cursor-pointer'>
             Sign Up
           </button>
 

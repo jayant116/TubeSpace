@@ -23,8 +23,8 @@ function App() {
      {/* Routing */}
         
     <Routes>
-      <Route path='/' element={<Home  sideNavbar={sideNavbar}/>}/>
-      <Route path='/video/:videoId' element={<Video  sideNavbar={sideNavbar}/>}/>
+      <Route path='/' element={<Home  sideNavbar={sideNavbar} />}/>
+      <Route path='/video/:videoId' element={<Video  sideNavbar={sideNavbar} setRefresh={setRefresh}/>}/>
       <Route path='/profile' element={<Profile sideNavbar={sideNavbar}/>}/>
        <Route path='/upload' element={<VideoUpload sideNavbar={sideNavbar}/>}/>
        <Route path='/signup' element={<SignUp sideNavbar={sideNavbar}/>}/>

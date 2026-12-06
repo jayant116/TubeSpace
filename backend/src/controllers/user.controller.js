@@ -255,7 +255,7 @@ const loginUser=asyncHandler(async(req,res)=>{
          const user= await User.findById(req.user?._id)
 
         return res.status(200)
-        .json(200,req.user,"current user fetched successfuly")
+        .json(new ApiResponse(200,user._id,"current user fetched successfuly"))
 
     })
 
@@ -511,9 +511,6 @@ const loginUser=asyncHandler(async(req,res)=>{
 
 
 
-
-
-
-export { registerUser,loginUser,logoutUser,getCurrentUser,refreshAccessToken,changeCurrentPassword,updateAccountDetails,updateUserAvatar,getWatchHistory,getUserChannelProfile,updateUserCoverImage,getUser };
+export { registerUser,loginUser,logoutUser,refreshAccessToken,changeCurrentPassword,updateAccountDetails,updateUserAvatar,getWatchHistory,getUserChannelProfile,updateUserCoverImage,getUser,getCurrentUser};
 
 

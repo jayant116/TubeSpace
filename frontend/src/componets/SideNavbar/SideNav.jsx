@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { 
   House,
   Clapperboard,
@@ -15,10 +15,47 @@ import {
 } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
 import { SubscriptionHome } from '../Subscription/SubscriptionHome';
+import { useState } from 'react';
+import axios from 'axios';
 
-export const SideNav = ({sideNavbar}) => {
+export const SideNav = ({sideNavbar,toggle}) => {
    
     const navigate = useNavigate();
+    
+    const [subscription,setSubscription]=useState([])
+     
+    useEffect(()=>{
+
+      const HandelSubscription=async()=>{
+         
+        
+        try{
+
+          const response = await axios.get('/api/v1/subscription/getSubscribedChannels')
+
+          setSubscription(response.data.data)
+          
+        }catch(error){
+          
+          console.log('error in sidenav subscription',error)
+        }
+
+ 
+
+      }
+     
+
+     HandelSubscription()
+
+
+
+
+    },[toggle])
+
+   
+
+
+
   return (
     
    <div className={`bg-[#181818] h-full w-73 shrink-0 overflow-y-auto ${sideNavbar ? "block" : "hidden"} `}>
@@ -86,10 +123,16 @@ export const SideNav = ({sideNavbar}) => {
             <ChevronRight/>
           </div>
           <div className=' mt-1 w-55'>
-              < SubscriptionHome/>
-               < SubscriptionHome/>
-                < SubscriptionHome/>
-                 < SubscriptionHome/> 
+           
+            {
+              subscription.map((subs)=>{
+                return(
+                < SubscriptionHome key={subs._id} subs={subs}/>
+              )})
+            }
+          
+             
+                
 
           </div>
 

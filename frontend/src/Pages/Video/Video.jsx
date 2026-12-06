@@ -12,10 +12,14 @@ import axios from 'axios';
 
 export const Video = ({sideNavbar}) => {
 
+ 
+
     const {videoId}  =useParams()
     const [videodetail,setVideo]=useState({})
     const [ownerdetails,setOwnerdatils]=useState({})
-   
+    const [subscribestate,setSubscribestate] = useState(false)
+    const [toggle,setToggle] = useState(false)
+    const [currentuser,setCurrentuser]= useState(null)
     // get video 
   useEffect(()=>{
   
@@ -46,7 +50,7 @@ export const Video = ({sideNavbar}) => {
     const response= await axios.get(`/api/v1/users/getUser/${videodetail.owner}`)
 
      setOwnerdatils(response.data.data)
-    console.log("API response:", response.data.data);
+   
      
 
    }catch(error){
@@ -58,11 +62,71 @@ export const Video = ({sideNavbar}) => {
    handleOwnerReq()
     
   },[videodetail.owner])
+
+    // get current user
+   
+  useEffect(()=>{
+
+   const getcurrentUser=async()=>{
+    
+      try{
+      const response =await axios.get('/api/v1/users/getCurrentUser') 
+      setCurrentuser(response.data.data)
+      }catch(error){
+         console.log('error while getting current user in videoplay',error)
+      }
+
+   }
+
+    getcurrentUser()
+
+  },[])
+
+
+  // handle subscribe toggle
+
+  const HandlerSubscribe =async ()=>{
+     
+    try{
+          const response =await axios.post(`/api/v1/subscription/toggleSubscription/${videodetail.owner}`)
+         setToggle((prev)=>!prev)
+         
+
+    }catch(error){
+       alert('error')
+    }
+  
+
+  }
+
+   //current subscribeStatus 
+
+    
+   useEffect(()=>{
+    
+        if (!videodetail.owner) return;
+      
+  const subscribeStatus= async()=>{
+      try{
+      const response =await axios.get(`/api/v1/subscription/SubscribedStatus/${videodetail.owner}`)
+       
+      setSubscribestate(response.data.message)
+      }catch(error){
+            console.log("Subscription error:", error)
+  }
+  }
+  
+
+  subscribeStatus()
+
+   },[videodetail.owner,toggle]) 
+
+
    
 
   return (
     <div className='flex flex-row h-full w-full overflow-hidden bg-[#181818] '>
-      <SideNav className='h-full w-30' sideNavbar={sideNavbar} />
+      <SideNav className='h-full w-30' sideNavbar={sideNavbar}  toggle={toggle} />
     <div
   className={`h-full shrink-0 hide-scrollbar overflow-y-auto m-2 ${
     sideNavbar ? "w-3xl" : "w-5xl"
@@ -75,7 +139,7 @@ export const Video = ({sideNavbar}) => {
       <div className='h-20 w-full '>
         <div className='flex flex-col gap-3'>
          <div className='text-white'>
-           <h1>J{videodetail.title}</h1>
+           <h1>{videodetail.title}</h1>
          </div>
          <div className='flex flex-row gap-3 text-white'>
             <div><img src={ownerdetails.avatar} alt="" className='h-10 w-10 rounded-4xl'/></div>
@@ -87,9 +151,9 @@ export const Video = ({sideNavbar}) => {
                    5.5k subscriber
                 </div>
             </div>
-            <div className='h-10 w-24 rounded-3xl bg-white text-center justify-center pt-2 text-black'>
-                <button >Subscribe</button>
-            </div>
+           { currentuser!== videodetail.owner &&( <div className={`h-10 w-24 rounded-3xl  text-center justify-center pt-2  ${subscribestate?'bg-[#272727] text-white':'bg-white text-black'}`}>
+              <button onClick={HandlerSubscribe} > {subscribestate ? "Subscribed" : "Subscribe"} </button>
+            </div>)}
             <div className='text-white ml-auto mr-7 mb-2'>
                             
                 <div className="flex items-center bg-[#272727] rounded-full h-12 w-fit px-5 gap-5 text-white">

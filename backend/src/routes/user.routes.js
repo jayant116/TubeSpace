@@ -13,7 +13,7 @@ import {updateUserAvatar} from "../controllers/user.controller.js"
 import {getWatchHistory} from "../controllers/user.controller.js"
 import { updateUserCoverImage} from "../controllers/user.controller.js"
 import {getUserChannelProfile} from "../controllers/user.controller.js"
-import { getUser } from '../controllers/user.controller.js';
+import { getUser} from '../controllers/user.controller.js';
 const router = Router();
 router.route('/register').post(upload.fields([
     {
@@ -37,7 +37,6 @@ router.route('/login').post(loginUser);
 router.route('/logout').post(verifyjwt,logoutUser);
 router.route('/refresh-Token').post(refreshAccessToken);
 router.route('/change-password').post(verifyjwt,changeCurrentPassword)
-router.route("/current-user").get(verifyjwt,getCurrentUser)
 router.route('').patch(verifyjwt,updateAccountDetails)
 router.route('/avatar').patch(verifyjwt,upload.single("avatar"),updateUserAvatar)
 router.route('/cover-image').patch(verifyjwt,upload.single("coverImage"), updateUserCoverImage)
@@ -45,6 +44,5 @@ router.route('').post(verifyjwt,logoutUser)
 router.route('/history').get(verifyjwt,getWatchHistory)
 router.route('/c/:username').get(verifyjwt,getUserChannelProfile)
 router.route('/getUser/:ownerId').get(getUser)
-
-
+router.route('/getCurrentUser').get(verifyjwt,getCurrentUser)
 export default router;
