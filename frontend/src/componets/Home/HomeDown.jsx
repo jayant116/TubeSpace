@@ -39,7 +39,7 @@ export const HomeDown = ({sideNavbar,video}) => {
         <div className=' mt-1.5'><h1>{video.title}</h1></div>
        </div>
        <div className='flex flex-row gap-2 pl-10'>
-        <div><h2>{ownerdetails?.fullName} 1</h2></div>
+        <div><h2>{ownerdetails?.username} </h2></div>
         <div className='flex flex-row gap-1.5 '>
           <Play size={16} className='mt-1'/>
           <div>

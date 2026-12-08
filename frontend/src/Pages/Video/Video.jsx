@@ -20,6 +20,10 @@ export const Video = ({sideNavbar}) => {
     const [subscribestate,setSubscribestate] = useState(false)
     const [toggle,setToggle] = useState(false)
     const [currentuser,setCurrentuser]= useState(null)
+ 
+    const [commentcontent,setCommentcontent] =useState("")
+    console.log(commentcontent)
+
     // get video 
   useEffect(()=>{
   
@@ -121,7 +125,11 @@ export const Video = ({sideNavbar}) => {
 
    },[videodetail.owner,toggle]) 
 
+  //get comment
 
+
+
+  //add comment
    
 
   return (
@@ -192,15 +200,15 @@ export const Video = ({sideNavbar}) => {
          <img src="https://media.istockphoto.com/id/1331236352/photo/women-choosing-jewelry-from-jewelry-shop.jpg?b=1&s=612x612&w=0&k=20&c=80-tfM15gzGuQjWYQkJJgQH8LGga_jKkQbeONp85x20=" alt="" className='h-10 w-10  rounded-4xl' />
          </div>
          <div className='flex flex-col gap-2'>
-         <input type="text" placeholder='Add a Comment...' className='h-7 w-full border-none outline-none focus:outline-none focus:ring-0'/>
-         <div className='border w-full h-0 border-[#3F3F3F]'></div>  
+         <textarea type="text" placeholder='Add a Comment...' className='h-7 w-full border-none outline-none  focus:outline-none focus:ring-0' value={commentcontent ?? ""} onChange={(e)=>setCommentcontent(e.target.value)}/>
+         <div className='border w-120 h-0 border-[#3F3F3F]'></div>  
          </div>
       </div>
       </div>
       <div className='flex flex-row w-full'>
       <div className='flex flex-row gap-3 ml-auto mr-15'>
-        <div  className='h-10 w-24 rounded-3xl bg-white text-center justify-center pt-2 text-black' ><button>Cancel</button></div>
-        <div  className='h-10 w-24 rounded-3xl bg-white text-center justify-center pt-2 text-black' ><button>Comment</button></div>
+        <div  className='h-10 w-24 rounded-3xl bg-white text-center justify-center pt-2 text-black'  onClick={()=>setCommentcontent(null)}><button>Cancel</button></div>
+       { commentcontent !== "" && (<div  className='h-10 w-24 rounded-3xl bg-white text-center justify-center pt-2 text-black ' ><button>Comment</button></div>)}
       </div>
     </div>
     <div className='w-full  min-h-100  flex flex-col gap-4 mt-3'>

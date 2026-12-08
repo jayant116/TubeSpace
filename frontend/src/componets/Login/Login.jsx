@@ -26,6 +26,7 @@ export const Login = ({setLogin}) => {
        console.log("Upload successful:", uploadVideo.data);
 
        alert('login successfull')
+       navigate('/')
     }catch(err){
       alert(
     err.response?.data?.message ||
