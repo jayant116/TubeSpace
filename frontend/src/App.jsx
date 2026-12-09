@@ -7,7 +7,7 @@ import { Video } from './Pages/Video/Video.jsx'
 import { Profile } from './Pages/Profile/Profile'
 import { VideoUpload } from './Pages/VideoUpload/VideoUpload'
 import { SignUp } from './Pages/SignUp/SignUp.jsx'
-
+import { UserLiked } from './Pages/UserLiked/UserLiked.jsx'
 
 function App() {
 
@@ -28,6 +28,7 @@ function App() {
       <Route path='/profile' element={<Profile sideNavbar={sideNavbar}/>}/>
        <Route path='/upload' element={<VideoUpload sideNavbar={sideNavbar}/>}/>
        <Route path='/signup' element={<SignUp sideNavbar={sideNavbar}/>}/>
+       <Route path='/liked' element={<UserLiked sideNavbar={sideNavbar}/>}/>
     </Routes>
     
 

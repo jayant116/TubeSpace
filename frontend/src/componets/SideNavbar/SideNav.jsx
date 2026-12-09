@@ -103,7 +103,7 @@ export const SideNav = ({sideNavbar,toggle}) => {
           </div>
           <div  className='flex gap-2'>
                 <ThumbsUp/>
-            <div>Liked videos</div>
+            <div className='cursor-pointer' onClick={()=>navigate('/liked')}>Liked videos</div>
           </div>
            <div  className='flex gap-2'>
                <CirclePlay/>

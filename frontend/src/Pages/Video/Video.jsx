@@ -19,10 +19,13 @@ export const Video = ({sideNavbar}) => {
     const [ownerdetails,setOwnerdatils]=useState({})
     const [subscribestate,setSubscribestate] = useState(false)
     const [toggle,setToggle] = useState(false)
-    const [currentuser,setCurrentuser]= useState(null)
+    const [currentuser,setCurrentuser]= useState({})
  
     const [commentcontent,setCommentcontent] =useState("")
-    console.log(commentcontent)
+    const [refreshComments, setRefreshComments] = useState(false);
+    const [getcomment,setGetcomment]=useState([])
+
+    console.log(currentuser)
 
     // get video 
   useEffect(()=>{
@@ -76,6 +79,7 @@ export const Video = ({sideNavbar}) => {
       try{
       const response =await axios.get('/api/v1/users/getCurrentUser') 
       setCurrentuser(response.data.data)
+      console.log(response)
       }catch(error){
          console.log('error while getting current user in videoplay',error)
       }
@@ -127,10 +131,53 @@ export const Video = ({sideNavbar}) => {
 
   //get comment
 
+  useEffect(()=>{
 
+   const Getcomment=async()=>{
+
+     try{
+
+      const response =await axios.get(`/api/v1/comment/c/${videoId}`)
+      setGetcomment(response.data.data)
+     }catch(error){
+        console.log(error)
+     }
+
+
+    }
+
+    Getcomment()
+
+
+  },[refreshComments])
 
   //add comment
-   
+   const CommentHandler =async()=>{
+     
+    try{
+
+      if(commentcontent=="")
+      {
+        return;
+      }
+      
+      const response = await axios.post(`/api/v1/comment/${videoId}`,{
+                content: commentcontent
+            },
+            {
+                withCredentials: true
+            })
+
+      setRefreshComments(prev=>!prev)
+      setCommentcontent("")
+
+    }catch(error){
+        console.log(error)
+    }
+    
+
+
+   }
 
   return (
     <div className='flex flex-row h-full w-full overflow-hidden bg-[#181818] '>
@@ -197,7 +244,7 @@ export const Video = ({sideNavbar}) => {
       </div>
       <div className='flex flex-row gap-2 text-white '>
         <div className='object-cover '>
-         <img src="https://media.istockphoto.com/id/1331236352/photo/women-choosing-jewelry-from-jewelry-shop.jpg?b=1&s=612x612&w=0&k=20&c=80-tfM15gzGuQjWYQkJJgQH8LGga_jKkQbeONp85x20=" alt="" className='h-10 w-10  rounded-4xl' />
+         <img src={currentuser.avatar} alt="" className='h-10 w-10  rounded-4xl' />
          </div>
          <div className='flex flex-col gap-2'>
          <textarea type="text" placeholder='Add a Comment...' className='h-7 w-full border-none outline-none  focus:outline-none focus:ring-0' value={commentcontent ?? ""} onChange={(e)=>setCommentcontent(e.target.value)}/>
@@ -208,14 +255,17 @@ export const Video = ({sideNavbar}) => {
       <div className='flex flex-row w-full'>
       <div className='flex flex-row gap-3 ml-auto mr-15'>
         <div  className='h-10 w-24 rounded-3xl bg-white text-center justify-center pt-2 text-black'  onClick={()=>setCommentcontent(null)}><button>Cancel</button></div>
-       { commentcontent !== "" && (<div  className='h-10 w-24 rounded-3xl bg-white text-center justify-center pt-2 text-black ' ><button>Comment</button></div>)}
+       { commentcontent !== "" && (<div  className='h-10 w-24 rounded-3xl bg-white text-center justify-center pt-2 text-black  cursor-pointer ' onClick={CommentHandler} ><button>Comment</button></div>)}
       </div>
     </div>
     <div className='w-full  min-h-100  flex flex-col gap-4 mt-3'>
-      <Comment/>
-      <Comment/>
-      <Comment/>
-      <Comment/>
+
+         { getcomment.map((comment)=>(
+    
+          <Comment key={comment._id} comment={comment} />
+           ))
+            }
+
     </div>
     </div>
     </div>
