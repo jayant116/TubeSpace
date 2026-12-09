@@ -87,7 +87,7 @@ export const SideNav = ({sideNavbar,toggle}) => {
           </div >
           <div  className='flex gap-2'>
              <UserRound />
-            <div>YourChannel</div>
+            <div className='cursor-pointer' onClick={()=>navigate('/profile')}>YourChannel</div>
           </div>
           <div  className='flex gap-2'>
               <History/>

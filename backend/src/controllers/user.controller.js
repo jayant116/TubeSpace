@@ -255,7 +255,7 @@ const loginUser=asyncHandler(async(req,res)=>{
          const user= await User.findById(req.user?._id)
 
         return res.status(200)
-        .json(new ApiResponse(200,{_id:user._id,avatar:user.avatar,username:user.username},"current user fetched successfuly"))
+        .json(new ApiResponse(200,{_id:user._id,avatar:user.avatar,username:user.username,fullName:user.fullName},"current user fetched successfuly"))
 
     })
 
