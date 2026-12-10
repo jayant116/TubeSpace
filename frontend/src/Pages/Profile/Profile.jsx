@@ -85,7 +85,7 @@ export const Profile = ({sideNavbar}) => {
        
       <SideNav sideNavbar={sideNavbar}/>
        
-       <div className={`${sideNavbar?'w-300':'w-377 pl-4'} flex-1 min-w-0 overflow-y-auto overflow-x-hidden pt-16`}>
+       <div className={`${sideNavbar?'w-300':'w-377 pl-4'} flex-1 min-w-0 overflow-y-auto overflow-x-hidden hide-scrollbar pt-16`}>
           <div className='m-4 flex flex-row gap-4'>
             <div>
               <img src={userdetails.avatar} alt="" className='h-50 w-50 rounded-full' />

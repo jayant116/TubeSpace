@@ -91,7 +91,7 @@ export const SideNav = ({sideNavbar,toggle}) => {
           </div>
           <div  className='flex gap-2'>
               <History/>
-            <div>History</div>
+            <div className='cursor-pointer' onClick={()=>navigate('/watchhistory')}>History</div>
           </div>
            <div  className='flex gap-2'>
                <ListVideo/>

@@ -8,6 +8,7 @@ import { Profile } from './Pages/Profile/Profile'
 import { VideoUpload } from './Pages/VideoUpload/VideoUpload'
 import { SignUp } from './Pages/SignUp/SignUp.jsx'
 import { UserLiked } from './Pages/UserLiked/UserLiked.jsx'
+import { WatchHistory } from './Pages/WatchHistory/WatchHistory.jsx'
 
 function App() {
 
@@ -29,6 +30,7 @@ function App() {
        <Route path='/upload' element={<VideoUpload sideNavbar={sideNavbar}/>}/>
        <Route path='/signup' element={<SignUp sideNavbar={sideNavbar}/>}/>
        <Route path='/liked' element={<UserLiked sideNavbar={sideNavbar}/>}/>
+       <Route path='/watchhistory' element={<WatchHistory sideNavbar={sideNavbar}/>}/>
     </Routes>
     
 

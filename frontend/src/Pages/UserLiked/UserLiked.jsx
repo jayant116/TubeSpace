@@ -87,7 +87,7 @@ export const UserLiked = ({sideNavbar}) => {
                 </div>
              </div>
         </div> 
-      <div className='flex-1 min-w-0 overflow-y-auto'>
+      <div className='flex-1 min-w-0 overflow-y-auto hide-scrollbar'>
     <h1 className='text-white text-3xl p-5'>
        Videos 
     </h1>

@@ -4,7 +4,7 @@ import { MoreVertical } from 'lucide-react'
 export const LikedVideoCard = ({Likedvid}) => {
   console.log("this",Likedvid)
   return (
-    <div className='flex gap-4 w-full p-3 hover:bg-[#272727] rounded-xl cursor-pointer'>
+    <div className='flex gap-4 w-full p-3 hover:bg-[#272727] rounded-xl cursor-pointer group'>
 
       {/* Thumbnail */}
       <div className='w-64 h-36 shrink-0 rounded-xl overflow-hidden'>
@@ -36,7 +36,7 @@ export const LikedVideoCard = ({Likedvid}) => {
 
         </div>
 
-        <MoreVertical className='text-white cursor-pointer' />
+        <MoreVertical className='text-white cursor-pointer opacity-0 group-hover:opacity-100' />
 
       </div>
 

@@ -79,7 +79,7 @@ export const Video = ({sideNavbar}) => {
       try{
       const response =await axios.get('/api/v1/users/getCurrentUser') 
       setCurrentuser(response.data.data)
-      console.log(response)
+      
       }catch(error){
          console.log('error while getting current user in videoplay',error)
       }
@@ -235,6 +235,29 @@ export const Video = ({sideNavbar}) => {
 
    },[togglelike,videoId])
    
+
+   // inc view
+
+   useEffect(()=>{
+
+    const ViewIncrementHandler=async()=>{
+
+          try {
+            const response = await axios.post(`/api/v1/videos/${videoId}/views`);
+                 
+                 console.log(response)
+
+             setLikestate(response.data.data)
+          } catch (error) {
+            console.log(error)
+          }
+
+    }
+
+    ViewIncrementHandler();
+
+
+   },[togglelike,videoId])
    
 
 
@@ -265,7 +288,7 @@ export const Video = ({sideNavbar}) => {
                    5.5k subscriber
                 </div>
             </div>
-           { currentuser!== videodetail.owner &&( <div className={`h-10 w-24 rounded-3xl  text-center justify-center pt-2  ${subscribestate?'bg-[#272727] text-white':'bg-white text-black'}`}>
+           { currentuser?._id !== videodetail.owner &&( <div className={`h-10 w-24 rounded-3xl  text-center justify-center pt-2  ${subscribestate?'bg-[#272727] text-white':'bg-white text-black'}`}>
               <button onClick={HandlerSubscribe} > {subscribestate ? "Subscribed" : "Subscribe"} </button>
             </div>)}
             <div className='text-white ml-auto mr-7 mb-2'>

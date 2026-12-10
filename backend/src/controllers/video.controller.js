@@ -232,6 +232,7 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
 const incrementVideoView= asyncHandler(async (req, res) => {
 
      const { videoId } = req.params
+     const 
 
      const video=await Video.findById(videoId);
 
