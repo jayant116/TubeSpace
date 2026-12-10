@@ -3,7 +3,7 @@
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { ApiResponse } from "../utils/ApiResponse.js"
 import {Video} from "../models/video.model.js"
-
+import {Like} from  "../models/like.model.js"
 import { uploudOnCloudinary } from '../utils/cloudnary.js';
 import { ApiError } from '../utils/ApiError.js';
 
@@ -262,5 +262,35 @@ const incrementVideoView= asyncHandler(async (req, res) => {
 
 })
 
+const  getVideoLikeCount =asyncHandler(async(req,res)=>{
+         
+        const {videoId}= req.params
 
-export {getAllVideos,publishAVideo,getVideoById,updateVideo,deleteVideo,togglePublishStatus,incrementVideoView}
+        const response = await Like.countDocuments({video:videoId})
+
+
+        return  res.status(200).
+        json(new ApiResponse(200,response,"LikeCount successfully counted"))
+
+
+
+})
+
+
+const  getlikedstatus =asyncHandler(async(req,res)=>{
+
+           const likedBy=req.user._id
+          const {videoId} =req.params
+
+       const response = await Like.exists({video:videoId,likedBy:likedBy})
+      
+        const data = !!response;
+
+      return res.status(200).
+      json(new ApiResponse(200,data,"likedstatus fetched"))
+})
+
+
+
+
+export {getAllVideos,publishAVideo,getVideoById,updateVideo,deleteVideo,togglePublishStatus,incrementVideoView,getVideoLikeCount,getlikedstatus}

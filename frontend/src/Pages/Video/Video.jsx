@@ -24,9 +24,9 @@ export const Video = ({sideNavbar}) => {
     const [commentcontent,setCommentcontent] =useState("")
     const [refreshComments, setRefreshComments] = useState(false);
     const [getcomment,setGetcomment]=useState([])
-
-    console.log(currentuser)
-
+    const [likedcount,setLikedcount]=useState(0);
+    const [togglelike,setTogglelike]=useState(false)
+    const [likestate,setLikestate]=useState(false) 
     // get video 
   useEffect(()=>{
   
@@ -179,6 +179,65 @@ export const Video = ({sideNavbar}) => {
 
    }
 
+   //getVideoLikeCount
+
+   useEffect(()=>{
+
+    const LikeCountHandler=async()=>{
+
+          try {
+            const response = await axios.get(`/api/v1/videos/getlikedcount/${videoId}`);
+
+            setLikedcount(response.data.data)
+          } catch (error) {
+            console.log(error)
+          }
+
+    }
+
+    LikeCountHandler();
+
+
+   },[togglelike,videoId])
+
+   //togglelike
+ 
+    
+    const togglelikeHandler=async()=>{
+
+          try {
+            const response = await axios.post(`/api/v1/like/videos/${videoId}`);
+              setTogglelike(prev=>!prev)
+          } catch (error) {
+            console.log(error)
+          }
+
+    }
+
+   // checkLike status
+
+    useEffect(()=>{
+
+    const LikeStatusHandler=async()=>{
+
+          try {
+            const response = await axios.get(`/api/v1/videos/getlikedstatus/${videoId}`);
+
+             setLikestate(response.data.data)
+          } catch (error) {
+            console.log(error)
+          }
+
+    }
+
+    LikeStatusHandler();
+
+
+   },[togglelike,videoId])
+   
+   
+
+
   return (
     <div className='flex flex-row h-full w-full overflow-hidden bg-[#181818] '>
       <SideNav className='h-full w-30' sideNavbar={sideNavbar}  toggle={toggle} />
@@ -213,9 +272,9 @@ export const Video = ({sideNavbar}) => {
                             
                 <div className="flex items-center bg-[#272727] rounded-full h-12 w-fit px-5 gap-5 text-white">
 
-                <div className="flex items-center gap-2 cursor-pointer">
-                    <ThumbsUp size={25} strokeWidth={2} />
-                    <span className="text-sm font-medium">22</span>
+                <div className="flex items-center gap-2 cursor-pointer" onClick={()=>togglelikeHandler()}>
+                    <ThumbsUp size={25} strokeWidth={2} className={`${likestate?'text-blue-800':'text-white'}`} />
+                    <span className="text-sm font-medium" >{likedcount}</span>
                 </div>
 
                 <div className="h-7 w-px bg-gray-500"></div>
