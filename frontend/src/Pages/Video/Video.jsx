@@ -257,8 +257,32 @@ export const Video = ({sideNavbar}) => {
     ViewIncrementHandler();
 
 
-   },[togglelike,videoId])
+   },[videoId])
    
+   // add video to watchlist
+   
+    useEffect(()=>{
+
+          const addToWatchHistoryHandler=async()=>{
+
+            try {
+ 
+              const response=await axios.post(`/api/v1/Watchhistory/addVideoToWatchHistory/${videoId}`);
+
+             
+              
+            } catch (error) {
+
+              console.log("error in addToWatch",error);
+              
+            }
+
+          }
+
+          addToWatchHistoryHandler();
+
+    },[videoId])
+
 
 
   return (

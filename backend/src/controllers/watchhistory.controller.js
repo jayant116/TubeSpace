@@ -35,7 +35,7 @@ const getWatchHistory=asyncHandler(async(req,res)=>{
 
      const userid=req.user._id
      
-     const response = await Watchhistory.find({user:userid})
+     const response = await Watchhistory.find({user:userid}).populate("user").populate({path:"video",populate:{path:"owner",select:"username avatar"}})
 
     
      return res.status(200).
