@@ -29,6 +29,7 @@ import CommentRoutes from './routes/comment.routes.js'
 import TweetRoutes from "./routes/tweet.routes.js"
 import LikeRouter from "./routes/like.routes.js"
 import DashboardRouter from "./routes/dashboard.rotes.js"
+import WatchhistoryRouter from "./routes/watchhistory.routes.js"
 
 app.use('/api/v1/users', UserRouter);
 app.use('/api/v1/videos', VideoRoutes);
@@ -38,6 +39,7 @@ app.use('/api/v1/comment',CommentRoutes);
 app.use('/api/v1/tweet',TweetRoutes)
 app.use('/api/v1/like', LikeRouter)
 app.use('/api/v1/Dashboard', DashboardRouter)
+app.use('/api/v1/Watchhistory', WatchhistoryRouter)
 
 
 
